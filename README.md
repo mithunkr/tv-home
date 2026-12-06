@@ -103,6 +103,11 @@ Change the dock: edit `config.xml`, then run `launcher/build-and-install.sh`.
   `AppKeyService` (an accessibility service) handles those buttons instead; the install script
   enables it and sets the `AUTO_START` app op, without which TCL blocks it from binding. TCL Channel
   needs `com.tcl.waterfall.overseas` enabled, so the G08 debloat list keeps it.
+- **Only Netflix turns the TV on.** Power-off puts the TV in TCL's "screenless" standby, where
+  `TclPhoneWindowManagerEx` drops every key that isn't Power or a wake key before any app sees it
+  (logcat: `190 will be intercept,because it is currently in screenless_mode.`). Netflix gets through
+  because the firmware starts Netflix itself. This is TCL firmware, the same with the stock launcher,
+  and can't be fixed without root. From standby, press Power first, then the app button.
 - **Home opened the launcher behind the current app**, because of a stale home task from switching
   launchers. Force-stopping the launcher and `com.android.tv.settings` and pressing Home fixes it.
   The install script does this.
