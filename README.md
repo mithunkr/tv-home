@@ -108,6 +108,9 @@ Change the dock: edit `config.xml`, then run `launcher/build-and-install.sh`.
   (logcat: `190 will be intercept,because it is currently in screenless_mode.`). Netflix gets through
   because the firmware starts Netflix itself. This is TCL firmware, the same with the stock launcher,
   and can't be fixed without root. From standby, press Power first, then the app button.
+  The wake keys are hard-coded in `KeyEvent.isWakeKey` in the TV's `framework.jar`: 3 (Home), 7–16
+  (0–9), 27, 199, 224, 225, 265–267, 297, 313, 424, 4062 (Netflix), 4181. Prime Video (4099) and
+  YouTube (190) aren't on it.
 - **Home opened the launcher behind the current app**, because of a stale home task from switching
   launchers. Force-stopping the launcher and `com.android.tv.settings` and pressing Home fixes it.
   The install script does this.
